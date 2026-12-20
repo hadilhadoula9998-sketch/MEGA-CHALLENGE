@@ -52,7 +52,7 @@ func _build_touch_controls() -> void:
     _add_touch_button(layer, "▶", Vector2(-85, -128), "move_right")
     _add_touch_button(layer, "قفز", Vector2(-150, -285), "jump", Vector2(130, 76))
 
-func _add_touch_button(parent: Control, caption: String, offset: Vector2, action: String, button_size: Vector2 = Vector2(92, 92)) -> void:
+func _add_touch_button(parent: Node, caption: String, offset: Vector2, action: String, button_size: Vector2 = Vector2(92, 92)) -> void:
     var button := Button.new()
     button.text = caption
     button.custom_minimum_size = button_size
