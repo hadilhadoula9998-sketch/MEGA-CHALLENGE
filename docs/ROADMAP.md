@@ -1,15 +1,18 @@
 # Development roadmap
 
-## Milestone 1 — playable local prototype
+## Milestone 1 — first playable local challenge
 - [x] Godot project foundation
 - [x] Arabic main menu
 - [x] Basic 3D arena and player controller
 - [x] Simple computer-controlled opponents
-- [ ] Touch controls and mobile camera tuning
-- [ ] First complete challenge round and results screen
+- [x] On-screen touch movement and jump buttons
+- [x] 90-second round timer
+- [x] Reach-the-green-finish-zone win condition
+- [ ] Results screen with retry / return-to-menu actions
+- [ ] Mobile camera and layout tuning
 
 ## Milestone 2 — game systems
-- [ ] Round manager and challenge rules
+- [ ] Multiple challenge arenas and rule sets
 - [ ] Safe checkpoints and fair elimination rules
 - [ ] Cosmetic inventory and virtual currency
 - [ ] Local save data and settings
