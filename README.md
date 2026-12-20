@@ -1,28 +1,33 @@
 # MEGA CHALLENGE — ميغا تشالنج
 
-An original Arabic-first 3D challenge game project built with Godot 4.
+An original Arabic-first 3D challenge game prototype built with Godot 4.
 
-## Planned game modes
-- **Solo:** play against computer-controlled opponents.
-- **Online multiplayer:** private rooms, friend invites, and online competitions (requires a configured authoritative game server).
+## Current playable prototype
+- Single-player arena with computer-controlled opponents.
+- 90-second race to reach the green finish zone.
+- Two jump obstacles on the route.
+- Touch buttons for movement and jumping on touchscreen devices.
+- Results panel with retry / return-to-menu actions.
+- Local win and attempt counters saved on the device.
 
-## First playable milestone
-This repository starts with a Godot 4 project foundation: Arabic main menu, a simple 3D arena, a controllable player, and basic bot opponents. It is a development starter, not a finished game or an APK.
+## Not ready yet
+- Internet multiplayer is not implemented; its menu button remains disabled.
+- No Android APK has been exported or device-tested.
+- The project has not yet been validated in the Godot editor in this development session.
 
 ## Requirements
-- Godot Engine 4.3 or newer (4.x)
-- For online multiplayer: a reachable game server and networking configuration.
+- Godot Engine 4.x (4.3 or newer recommended).
 
 ## Open the project
 1. Download or clone this repository.
 2. Open the project folder in Godot.
 3. Run the project (F6/F5).
 
-## Project structure
-- `project.godot` — Godot project configuration
-- `scenes/` — menu, arena, player and bot scenes
-- `scripts/` — gameplay scripts
+## Documentation
 - `docs/ROADMAP.md` — implementation milestones
+- `docs/CONTROLS.md` — controls and first challenge
+- `docs/ONLINE_MULTIPLAYER.md` — required server architecture and release gates
+- `docs/ANDROID_EXPORT.md` — Android setup and export checklist
 
 ## Original-work notice
 MEGA CHALLENGE uses its own name, setting, characters, visual identity, and gameplay implementation. It is not affiliated with or endorsed by any existing creator or brand.
