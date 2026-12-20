@@ -2,7 +2,7 @@ name: Godot validation and Web export
 
 on:
   push:
-    branches: [main, ci/web-export]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -40,13 +40,38 @@ jobs:
       - name: Verify exported entry point
         run: |
           test -s build/web/index.html
-          find build/web -maxdepth 1 -type f -printf '%f %s bytes\n' | sort
+          find build/web -maxdepth 1 -type f -printf '%f %s bytes\\n' | sort
           test -n "$(find build/web -maxdepth 1 -type f -name '*.wasm' -print -quit)"
 
-      - name: Upload Web build artifact
+      - name: Upload downloadable Web build
         uses: actions/upload-artifact@v4
         with:
           name: mega-challenge-web
           path: build/web/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web/
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: validate-and-export
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
