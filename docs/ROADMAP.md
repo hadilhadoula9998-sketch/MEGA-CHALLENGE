@@ -1,33 +1,41 @@
 # Development roadmap
 
-## Milestone 1 — first playable local challenge
+## Milestone 1 — local playable prototype
 - [x] Godot project foundation
 - [x] Arabic main menu
 - [x] Basic 3D arena and player controller
 - [x] Simple computer-controlled opponents
-- [x] On-screen touch movement and jump buttons
+- [x] Touch movement and jump controls
 - [x] 90-second round timer
-- [x] Reach-the-green-finish-zone win condition
-- [ ] Results screen with retry / return-to-menu actions
-- [ ] Mobile camera and layout tuning
+- [x] Reach-the-finish win condition
+- [x] Jump obstacles on the route
+- [x] Win / timeout results overlay
+- [x] Retry and return-to-menu actions
+- [x] Local attempt and win counters
+- [ ] Godot editor validation and real-device playtest
+- [ ] Camera and responsive mobile UI tuning
 
-## Milestone 2 — game systems
-- [ ] Multiple challenge arenas and rule sets
-- [ ] Safe checkpoints and fair elimination rules
+## Milestone 2 — game content and progression
+- [ ] Multiple arenas and challenge types
+- [ ] Checkpoints and additional round rules
 - [ ] Cosmetic inventory and virtual currency
-- [ ] Local save data and settings
+- [ ] Save settings and cosmetic selection
+- [ ] Audio, effects, accessibility, and localization review
 
 ## Milestone 3 — online multiplayer
-- [ ] Dedicated authoritative server
-- [ ] Matchmaking and private rooms
+- [ ] Provision a reachable dedicated game server
+- [ ] Authoritative room creation and joining
+- [ ] Matchmaking and private room codes
 - [ ] Invite links / friend codes
 - [ ] Server-side validation and reconnect handling
-- [ ] Load and abuse testing
+- [ ] Abuse protection and load testing
+- [ ] Multi-device tests on separate networks
 
 ## Milestone 4 — Android release
-- [ ] Mobile performance profiling
-- [ ] Android export templates and export preset
-- [ ] App icon, permissions, and signing configuration
-- [ ] Test APK on real devices
+- [ ] Android SDK and export templates configured
+- [ ] App identity, icon, and export preset
+- [ ] Private release signing setup
+- [ ] Debug APK exported and tested on real devices
+- [ ] Release APK exported and verified
 
-Online multiplayer and Android packaging are not complete until the relevant server, export, and device tests have actually passed.
+The project is still a development prototype. Online multiplayer and APK delivery require external server / Android build configuration and real tests; they are not complete merely because documentation exists.
