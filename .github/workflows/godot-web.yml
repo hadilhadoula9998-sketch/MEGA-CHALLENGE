@@ -1,0 +1,52 @@
+name: Godot validation and Web export
+
+on:
+  push:
+    branches: [main, ci/web-export]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-export:
+    name: Validate project and export HTML5
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3 and Web export templates
+        uses: lihop/setup-godot@v3
+        with:
+          version: 4.3-stable
+          export-templates: true
+          cache: true
+
+      - name: Verify project files and import resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Web build
+        run: |
+          mkdir -p build/web
+          godot --headless --path . --export-release "Web" build/web/index.html
+
+      - name: Verify exported entry point
+        run: |
+          test -s build/web/index.html
+          find build/web -maxdepth 1 -type f -printf '%f %s bytes\n' | sort
+          test -n "$(find build/web -maxdepth 1 -type f -name '*.wasm' -print -quit)"
+
+      - name: Upload Web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-challenge-web
+          path: build/web/
+          if-no-files-found: error
+          retention-days: 14

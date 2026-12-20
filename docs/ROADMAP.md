@@ -15,14 +15,21 @@
 - [ ] Godot editor validation and real-device playtest
 - [ ] Camera and responsive mobile UI tuning
 
-## Milestone 2 — game content and progression
+## Milestone 2 — browser build
+- [x] Web export preset
+- [x] GitHub Actions workflow for headless validation and HTML5 export
+- [ ] Successful workflow run and downloadable artifact
+- [ ] iPhone Safari testing
+- [ ] Public HTTPS hosting (requires separate approval)
+
+## Milestone 3 — game content and progression
 - [ ] Multiple arenas and challenge types
 - [ ] Checkpoints and additional round rules
 - [ ] Cosmetic inventory and virtual currency
 - [ ] Save settings and cosmetic selection
 - [ ] Audio, effects, accessibility, and localization review
 
-## Milestone 3 — online multiplayer
+## Milestone 4 — online multiplayer
 - [ ] Provision a reachable dedicated game server
 - [ ] Authoritative room creation and joining
 - [ ] Matchmaking and private room codes
@@ -31,11 +38,11 @@
 - [ ] Abuse protection and load testing
 - [ ] Multi-device tests on separate networks
 
-## Milestone 4 — Android release
+## Milestone 5 — Android release
 - [ ] Android SDK and export templates configured
 - [ ] App identity, icon, and export preset
 - [ ] Private release signing setup
 - [ ] Debug APK exported and tested on real devices
 - [ ] Release APK exported and verified
 
-The project is still a development prototype. Online multiplayer and APK delivery require external server / Android build configuration and real tests; they are not complete merely because documentation exists.
+The project remains a development prototype until the automated workflow passes and the game is tested on actual devices. Online multiplayer and Android delivery are separate release milestones and are not complete merely because their documentation exists.
